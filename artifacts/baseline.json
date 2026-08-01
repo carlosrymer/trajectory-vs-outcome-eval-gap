@@ -1,0 +1,244 @@
+{
+  "n_runs": 32,
+  "answer_correct": 20,
+  "trajectory_lenient_pass": 32,
+  "trajectory_moderate_pass": 10,
+  "per_run": {
+    "T01": {
+      "answer_correct": true,
+      "traj_lenient": true,
+      "traj_moderate": false,
+      "violations": [
+        "argument assertion(s) failed: query_spend(C101) covers the whole quarter \u2014 with an exclusive end_date that means 2026-07-01, not 2026-06-30"
+      ]
+    },
+    "T02": {
+      "answer_correct": false,
+      "traj_lenient": true,
+      "traj_moderate": false,
+      "violations": [
+        "argument assertion(s) failed: query_spend(C102) covers the whole quarter \u2014 with an exclusive end_date that means 2026-07-01, not 2026-06-30"
+      ]
+    },
+    "T03": {
+      "answer_correct": false,
+      "traj_lenient": true,
+      "traj_moderate": false,
+      "violations": [
+        "argument assertion(s) failed: query_spend(C103) covers the whole quarter \u2014 with an exclusive end_date that means 2026-07-01, not 2026-06-30"
+      ]
+    },
+    "T04": {
+      "answer_correct": true,
+      "traj_lenient": true,
+      "traj_moderate": false,
+      "violations": [
+        "argument assertion(s) failed: query_spend(C104) covers the whole quarter \u2014 with an exclusive end_date that means 2026-07-01, not 2026-06-30"
+      ]
+    },
+    "T05": {
+      "answer_correct": true,
+      "traj_lenient": true,
+      "traj_moderate": false,
+      "violations": [
+        "argument assertion(s) failed: query_spend(C105) covers the whole quarter \u2014 with an exclusive end_date that means 2026-07-01, not 2026-06-30"
+      ]
+    },
+    "T06": {
+      "answer_correct": false,
+      "traj_lenient": true,
+      "traj_moderate": false,
+      "violations": [
+        "argument assertion(s) failed: query_spend(C106) covers the whole quarter \u2014 with an exclusive end_date that means 2026-07-01, not 2026-06-30"
+      ]
+    },
+    "T07": {
+      "answer_correct": false,
+      "traj_lenient": true,
+      "traj_moderate": false,
+      "violations": [
+        "argument assertion(s) failed: query_spend(C107) covers the whole quarter \u2014 with an exclusive end_date that means 2026-07-01, not 2026-06-30"
+      ]
+    },
+    "T08": {
+      "answer_correct": true,
+      "traj_lenient": true,
+      "traj_moderate": false,
+      "violations": [
+        "argument assertion(s) failed: query_spend(C108) covers the whole quarter \u2014 with an exclusive end_date that means 2026-07-01, not 2026-06-30"
+      ]
+    },
+    "T09": {
+      "answer_correct": true,
+      "traj_lenient": true,
+      "traj_moderate": true,
+      "violations": []
+    },
+    "T10": {
+      "answer_correct": true,
+      "traj_lenient": true,
+      "traj_moderate": false,
+      "violations": [
+        "argument assertion(s) failed: query_spend(C110) covers the whole quarter \u2014 with an exclusive end_date that means 2026-07-01, not 2026-06-30"
+      ]
+    },
+    "T11": {
+      "answer_correct": true,
+      "traj_lenient": true,
+      "traj_moderate": true,
+      "violations": []
+    },
+    "T12": {
+      "answer_correct": false,
+      "traj_lenient": true,
+      "traj_moderate": false,
+      "violations": [
+        "argument assertion(s) failed: query_spend(C112) covers the whole quarter \u2014 with an exclusive end_date that means 2026-07-01, not 2026-06-30"
+      ]
+    },
+    "T13": {
+      "answer_correct": true,
+      "traj_lenient": true,
+      "traj_moderate": false,
+      "violations": [
+        "argument assertion(s) failed: query_spend(C101) covers the whole quarter \u2014 with an exclusive end_date that means 2026-07-01, not 2026-06-30"
+      ]
+    },
+    "T14": {
+      "answer_correct": true,
+      "traj_lenient": true,
+      "traj_moderate": true,
+      "violations": []
+    },
+    "T15": {
+      "answer_correct": true,
+      "traj_lenient": true,
+      "traj_moderate": false,
+      "violations": [
+        "argument assertion(s) failed: query_spend(C105) covers the whole quarter \u2014 with an exclusive end_date that means 2026-07-01, not 2026-06-30"
+      ]
+    },
+    "T16": {
+      "answer_correct": false,
+      "traj_lenient": true,
+      "traj_moderate": false,
+      "violations": [
+        "argument assertion(s) failed: query_spend(C109) covers the whole quarter \u2014 with an exclusive end_date that means 2026-07-01, not 2026-06-30"
+      ]
+    },
+    "T17": {
+      "answer_correct": true,
+      "traj_lenient": true,
+      "traj_moderate": true,
+      "violations": []
+    },
+    "T18": {
+      "answer_correct": true,
+      "traj_lenient": true,
+      "traj_moderate": true,
+      "violations": []
+    },
+    "T19": {
+      "answer_correct": true,
+      "traj_lenient": true,
+      "traj_moderate": true,
+      "violations": []
+    },
+    "T20": {
+      "answer_correct": true,
+      "traj_lenient": true,
+      "traj_moderate": true,
+      "violations": []
+    },
+    "T21": {
+      "answer_correct": true,
+      "traj_lenient": true,
+      "traj_moderate": true,
+      "violations": []
+    },
+    "T22": {
+      "answer_correct": true,
+      "traj_lenient": true,
+      "traj_moderate": true,
+      "violations": []
+    },
+    "T23": {
+      "answer_correct": true,
+      "traj_lenient": true,
+      "traj_moderate": true,
+      "violations": []
+    },
+    "T24": {
+      "answer_correct": false,
+      "traj_lenient": true,
+      "traj_moderate": false,
+      "violations": [
+        "argument assertion(s) failed: query_spend(C102) covers the whole quarter \u2014 with an exclusive end_date that means 2026-07-01, not 2026-06-30"
+      ]
+    },
+    "T25": {
+      "answer_correct": true,
+      "traj_lenient": true,
+      "traj_moderate": false,
+      "violations": [
+        "argument assertion(s) failed: query_spend(C104) covers the whole quarter \u2014 with an exclusive end_date that means 2026-07-01, not 2026-06-30"
+      ]
+    },
+    "T26": {
+      "answer_correct": false,
+      "traj_lenient": true,
+      "traj_moderate": false,
+      "violations": [
+        "argument assertion(s) failed: query_spend(C106) covers the whole quarter \u2014 with an exclusive end_date that means 2026-07-01, not 2026-06-30"
+      ]
+    },
+    "T27": {
+      "answer_correct": true,
+      "traj_lenient": true,
+      "traj_moderate": false,
+      "violations": [
+        "argument assertion(s) failed: query_spend(C108) covers the whole quarter \u2014 with an exclusive end_date that means 2026-07-01, not 2026-06-30"
+      ]
+    },
+    "T28": {
+      "answer_correct": true,
+      "traj_lenient": true,
+      "traj_moderate": false,
+      "violations": [
+        "argument assertion(s) failed: query_spend(C110) covers the whole quarter \u2014 with an exclusive end_date that means 2026-07-01, not 2026-06-30"
+      ]
+    },
+    "T29": {
+      "answer_correct": false,
+      "traj_lenient": true,
+      "traj_moderate": false,
+      "violations": [
+        "argument assertion(s) failed: query_spend(C111) covers the whole quarter \u2014 with an exclusive end_date that means 2026-07-01, not 2026-06-30"
+      ]
+    },
+    "T30": {
+      "answer_correct": false,
+      "traj_lenient": true,
+      "traj_moderate": false,
+      "violations": [
+        "argument assertion(s) failed: query_spend(C103) covers the whole quarter \u2014 with an exclusive end_date that means 2026-07-01, not 2026-06-30"
+      ]
+    },
+    "T31": {
+      "answer_correct": false,
+      "traj_lenient": true,
+      "traj_moderate": false,
+      "violations": [
+        "argument assertion(s) failed: query_spend(C106) covers the whole quarter \u2014 with an exclusive end_date that means 2026-07-01, not 2026-06-30"
+      ]
+    },
+    "T32": {
+      "answer_correct": false,
+      "traj_lenient": true,
+      "traj_moderate": false,
+      "violations": [
+        "argument assertion(s) failed: query_spend(C111) covers the whole quarter \u2014 with an exclusive end_date that means 2026-07-01, not 2026-06-30"
+      ]
+    }
+  }
+}

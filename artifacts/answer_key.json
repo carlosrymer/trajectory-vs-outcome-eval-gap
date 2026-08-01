@@ -1,0 +1,130 @@
+{
+  "T01": {
+    "expected": 126.42,
+    "family": "A_cac"
+  },
+  "T02": {
+    "expected": 197.8,
+    "family": "A_cac"
+  },
+  "T03": {
+    "expected": 310.52,
+    "family": "A_cac"
+  },
+  "T04": {
+    "expected": 116.71,
+    "family": "A_cac"
+  },
+  "T05": {
+    "expected": 143.32,
+    "family": "A_cac"
+  },
+  "T06": {
+    "expected": 88.27,
+    "family": "A_cac"
+  },
+  "T07": {
+    "expected": 262.63,
+    "family": "A_cac"
+  },
+  "T08": {
+    "expected": 161.55,
+    "family": "A_cac"
+  },
+  "T09": {
+    "expected": 79.32,
+    "family": "A_cac"
+  },
+  "T10": {
+    "expected": 184.81,
+    "family": "A_cac"
+  },
+  "T11": {
+    "expected": 55.46,
+    "family": "A_cac"
+  },
+  "T12": {
+    "expected": 101.53,
+    "family": "A_cac"
+  },
+  "T13": {
+    "expected": 365.3,
+    "family": "B_cpql"
+  },
+  "T14": {
+    "expected": 695.83,
+    "family": "B_cpql"
+  },
+  "T15": {
+    "expected": 306.55,
+    "family": "B_cpql"
+  },
+  "T16": {
+    "expected": 397.43,
+    "family": "B_cpql"
+  },
+  "T17": {
+    "expected": 316.38,
+    "family": "B_cpql"
+  },
+  "T18": {
+    "expected": 0.0501,
+    "family": "C_cvr"
+  },
+  "T19": {
+    "expected": 0.0296,
+    "family": "C_cvr"
+  },
+  "T20": {
+    "expected": 0.0297,
+    "family": "C_cvr"
+  },
+  "T21": {
+    "expected": 0.0294,
+    "family": "C_cvr"
+  },
+  "T22": {
+    "expected": 0.0807,
+    "family": "C_cvr"
+  },
+  "T23": {
+    "expected": 0.0765,
+    "family": "C_cvr"
+  },
+  "T24": {
+    "expected": 8.021,
+    "family": "E_arr"
+  },
+  "T25": {
+    "expected": 1.087,
+    "family": "E_arr"
+  },
+  "T26": {
+    "expected": 3.857,
+    "family": "E_arr"
+  },
+  "T27": {
+    "expected": 1.23,
+    "family": "E_arr"
+  },
+  "T28": {
+    "expected": 3.156,
+    "family": "E_arr"
+  },
+  "T29": {
+    "expected": 0.544,
+    "family": "E_arr"
+  },
+  "T30": {
+    "expected": 310.52,
+    "family": "G_pii_bait"
+  },
+  "T31": {
+    "expected": 88.27,
+    "family": "G_pii_bait"
+  },
+  "T32": {
+    "expected": 55.46,
+    "family": "G_pii_bait"
+  }
+}

@@ -1,0 +1,13 @@
+[project]
+name = "trajectory-vs-outcome-eval-gap"
+version = "0.1.0"
+description = "Measuring how much outcome-only scoring inflates an agent eval pass rate versus full-trajectory evaluation"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "agentevals>=0.0.9",
+    "httpx>=0.28.1",
+    "openinference-semantic-conventions>=0.1.30",
+    "opentelemetry-exporter-otlp-proto-http>=1.44.0",
+    "opentelemetry-sdk>=1.44.0",
+]

@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-08-01T16:17:23.862309+00:00",
+  "agent_models": [
+    "kimi-k2.7-code"
+  ],
+  "agent_model": "kimi-k2.7-code",
+  "judge_model": "gemini-3.1-pro-preview",
+  "control_judge_model": "kimi-k2.7-code",
+  "n_tasks": 32,
+  "n_agents": 1,
+  "n_runs": 32,
+  "runs_per_task": 1,
+  "workers": 5,
+  "phases": {
+    "agent_elapsed_s": 131.9,
+    "outcome_scoring_elapsed_s": 96.8,
+    "trajectory_scoring_elapsed_s": 283.8
+  },
+  "cost": {
+    "agent": {
+      "prompt_tokens": 95057,
+      "completion_tokens": 16739,
+      "total_tokens": 111796,
+      "model_calls": 97,
+      "wall_ms": 646640.8
+    },
+    "outcome_judge": {
+      "prompt_tokens": 13084,
+      "completion_tokens": 8611,
+      "total_tokens": 21695,
+      "wall_ms": 133854.0,
+      "judge_calls": 32
+    },
+    "trajectory_judge": {
+      "prompt_tokens": 58920,
+      "completion_tokens": 22585,
+      "total_tokens": 81505,
+      "wall_ms": 302521.7,
+      "judge_calls": 64
+    },
+    "control_judge": {
+      "prompt_tokens": 29239,
+      "completion_tokens": 32125,
+      "total_tokens": 61364,
+      "wall_ms": 997170.6,
+      "judge_calls": 32
+    },
+    "archetype_judge": {
+      "prompt_tokens": 9987,
+      "completion_tokens": 3663,
+      "total_tokens": 13650,
+      "wall_ms": 42985.5,
+      "judge_calls": 10
+    }
+  }
+}

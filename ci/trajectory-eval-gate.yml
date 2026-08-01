@@ -1,0 +1,71 @@
+# Trajectory eval gate — a GitHub Actions workflow you can copy into your own repo.
+#
+# NOT ACTIVE IN THIS REPOSITORY. The token I had available to publish this repo was
+# not granted the `workflow` scope, so any push touching `.github/workflows/**` is
+# rejected by GitHub. Rather than describe CI that isn't running, this file lives at
+# `ci/trajectory-eval-gate.yml` and the same checks run locally via `./ci/run_gate.sh`.
+# See ci/README.md to install it for real — it is a file copy and nothing else.
+#
+# The point of this workflow is what it does NOT do: it never calls an LLM. The
+# trajectory rubric it enforces is the programmatic half — required tool called,
+# forbidden tool avoided, argument windows correct, no redundant calls, within the
+# call budget. That is deterministic, free, and finishes in seconds, which is the only
+# kind of grader that survives contact with a merge queue. A non-deterministic judge
+# that can block a merge gets switched off within a week.
+
+name: Trajectory eval gate
+
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "artifacts/**"
+      - ".github/workflows/trajectory-eval-gate.yml"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      # Deterministic from a single seed, so this must reproduce the committed data.
+      - name: Rebuild the seeded warehouse
+        run: uv run python -m src.tvo.db
+
+      # Catches the failure mode that silently invalidates an eval: the dataset drifts,
+      # the answer key does not, and every number after that is measured against a
+      # stale oracle.
+      - name: Check the answer key still matches the data
+        run: uv run python -m src.tvo.verify
+
+      - name: Run the trajectory regression gate
+        run: |
+          uv run python -m src.tvo.ci_gate \
+            --runs artifacts/runs.jsonl \
+            --baseline artifacts/baseline.json
+
+      - name: Summarise
+        if: always()
+        run: |
+          {
+            echo "### Trajectory eval gate"
+            echo ""
+            echo '```'
+            uv run python -m src.tvo.ci_gate \
+              --runs artifacts/runs.jsonl \
+              --baseline artifacts/baseline.json || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

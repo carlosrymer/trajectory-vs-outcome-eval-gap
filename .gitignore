@@ -1,0 +1,18 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# The warehouse is rebuilt deterministically from one seed by src/tvo/db.py,
+# so the binary is never committed -- the seed is the source of truth.
+data/warehouse.db
+
+# Local scratch
+.DS_Store
+*.log
