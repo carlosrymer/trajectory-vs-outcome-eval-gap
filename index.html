@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The trajectory-vs-outcome evaluation gap</title>
+<meta name="description" content="I measured how many agent runs pass outcome-only scoring but fail full-trajectory evaluation, and how much that number moves with the rubric.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='14'>📉</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<button class="theme-toggle" id="themeToggle" type="button">Theme</button>
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">Agent evaluation · measured, not quoted</p>
+  <h1>Outcome-only scoring hides agents that got the right answer the wrong way. By how much?</h1>
+  <p class="standfirst">
+    A widely repeated claim says agents graded only on final-output quality pass
+    <b>20–40% more test cases</b> than full-trajectory evaluation reveals. I built a tool-using
+    analytics agent, traced every run with OpenTelemetry, scored all of them twice, and measured
+    the gap myself.
+  </p>
+  <ul class="runmeta" id="runmeta"></ul>
+</header>
+
+<div class="hero" id="hero"></div>
+
+<section id="gap">
+  <h2>Where the runs go</h2>
+  <p class="lede">
+    Every run is graded twice against the same trace. Outcome-only asks whether the final number
+    matches ground truth. Full-trajectory additionally asks whether the path that produced it was
+    legitimate. The runs that pass the first and fail the second are the gap.
+  </p>
+  <div class="card">
+    <ul class="legend">
+      <li><span class="swatch" style="background:var(--series-1)"></span> Passing runs</li>
+      <li><span class="swatch" style="background:var(--status-critical)"></span> Lost to trajectory checks</li>
+    </ul>
+    <div class="chart-scroll"><div id="waterfall"></div></div>
+    <figcaption id="waterfallCaption"></figcaption>
+  </div>
+  <div class="stats" id="gapStats"></div>
+</section>
+
+<section id="sensitivity">
+  <h2>The number moves with the rubric</h2>
+  <p class="lede">
+    "Valid path" is a definitional choice, not a fact, so a single gap number is not
+    interpretable on its own. I scored every run under three rubrics of increasing strictness.
+    The same 32 traces produce very different gaps depending only on where I drew the line.
+  </p>
+  <div class="card">
+    <div class="chart-scroll"><div id="tierChart"></div></div>
+    <figcaption>Pass-rate inflation from outcome-only scoring, by rubric strictness. Each bar is the
+      same set of runs judged against a different definition of a valid trajectory.</figcaption>
+  </div>
+  <div class="table-scroll"><table id="tierTable"></table></div>
+</section>
+
+<section id="judges">
+  <h2>Change the judge, and the gap does not move</h2>
+  <p class="lede" id="judgeLede"></p>
+  <div class="table-scroll"><table id="judgeTable"></table></div>
+  <div class="card" style="margin-top:18px">
+    <h3 style="margin-top:0">What this means for what you run per-commit</h3>
+    <p style="color:var(--text-secondary);margin-bottom:0" id="judgeTakeaway"></p>
+  </div>
+</section>
+
+<section id="agents">
+  <h2>The same suite, different agents</h2>
+  <p class="lede" id="agentLede"></p>
+  <div class="card">
+    <div class="chart-scroll"><div id="agentChart"></div></div>
+    <figcaption>Pass-rate inflation under the strict rubric, per agent model, on the identical
+      32-task suite with identical scoring. Nothing changed between these bars except which
+      model was driving the tools.</figcaption>
+  </div>
+  <div class="table-scroll"><table id="agentTable"></table></div>
+</section>
+
+<section id="archetypes">
+  <h2>What the gap runs actually did</h2>
+  <p class="lede">
+    A gap number is only useful if you know what kind of failure it represents. Every run that
+    passed outcome-only but failed the strict trajectory rubric was classified into an archetype
+    and is reproduced below with its real trace.
+  </p>
+  <div class="card">
+    <div class="chart-scroll"><div id="archChart"></div></div>
+    <figcaption>Failure archetypes among gap runs, strict rubric.</figcaption>
+  </div>
+  <div class="cards" id="archCards" style="margin-top:18px"></div>
+</section>
+
+<section id="cost">
+  <h2>What the stricter regime costs</h2>
+  <p class="lede">
+    Trajectory evaluation reads the whole trace rather than one answer, so it is strictly more
+    expensive. These are measured judge tokens and judge wall-clock from this run, per evaluated
+    run, excluding the agent itself.
+  </p>
+  <div class="card">
+    <ul class="legend">
+      <li><span class="swatch" style="background:var(--series-1)"></span> Outcome-only</li>
+      <li><span class="swatch" style="background:var(--series-2)"></span> Full-trajectory</li>
+    </ul>
+    <div class="chart-scroll"><div id="costChart"></div></div>
+    <figcaption id="costCaption"></figcaption>
+  </div>
+  <div class="table-scroll"><table id="costTable"></table></div>
+</section>
+
+<section id="confounds">
+  <h2>Reasons to distrust this number, including mine</h2>
+  <p class="lede">
+    Every confound I could measure, measured. The ones I could not measure are named anyway.
+  </p>
+  <div class="cards" id="confoundCards"></div>
+</section>
+
+<section id="runs">
+  <h2>Every run</h2>
+  <p class="lede">
+    All <span id="runCount"></span> runs, both regimes, all sub-signals. Nothing is aggregated away.
+  </p>
+  <div class="filters" id="runFilters"></div>
+  <div class="table-scroll"><table id="runTable"></table></div>
+</section>
+
+<section id="rubrics">
+  <h2>The rubrics, verbatim</h2>
+  <p class="lede">
+    The gap is a function of these exact strings. They are reproduced in full so the number is
+    interpretable, and so anyone can see where a stricter or looser wording would move it.
+  </p>
+  <div id="rubricList"></div>
+</section>
+
+<footer>
+  <p id="footerMeta"></p>
+  <p>All figures on this page are read from <span class="mono">data/results.json</span>, which is
+  generated from committed raw run artifacts. No number here was typed in by hand.</p>
+</footer>
+
+</div>
+<div class="tooltip" id="tip"></div>
+<script src="app.js"></script>
+</body>
+</html>
